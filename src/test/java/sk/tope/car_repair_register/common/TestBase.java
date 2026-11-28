@@ -1,8 +1,7 @@
 package sk.tope.car_repair_register.common;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.json.JsonMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.AfterEach;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,7 +40,6 @@ public abstract class TestBase {
 
     protected Flyway flyway;
     protected ObjectMapper objectMapper = JsonMapper.builder()
-            .addModule(new JavaTimeModule())
             .build();
     @Autowired
     protected MockMvc mockMvc;

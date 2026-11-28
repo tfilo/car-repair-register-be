@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:17-alpine
+    image: postgres:19-alpine
     ports:
       - 5432:5432
     restart: always
@@ -18,7 +18,7 @@ services:
       - postgres_data:/var/lib/postgresql/data
 
   keycloak:
-    image: quay.io/keycloak/keycloak:26.4
+    image: keycloak/keycloak:26.8
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: 'admin'
       KC_BOOTSTRAP_ADMIN_PASSWORD: 'admin123'
@@ -53,7 +53,7 @@ services:
       - traefik.http.services.keycloak.loadbalancer.server.port=8080
 
   traefik:
-    image: traefik:v3.6
+    image: traefik:v3.8
     command:
       - '--api.insecure=true'
       - '--providers.docker=true'

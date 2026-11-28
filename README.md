@@ -5,7 +5,7 @@ Evidence of customers and vehicles for small workshops.
 ## Prerequirements
 
 - Docker
-- JDK 21
+- JDK 25
 
 ## Local development
 
